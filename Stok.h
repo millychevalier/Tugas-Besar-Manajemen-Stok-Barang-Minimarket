@@ -1,41 +1,35 @@
 #ifndef STOK_H_INCLUDED
 #define STOK_H_INCLUDED
-#include <iostream>
 
+#include <iostream>
+#include <string>
 using namespace std;
 
 struct Barang {
-    string idBarang;
     string nama;
+    string kategori;
     int stok;
-};
-
-typedef struct elmBarang *adrBarang;
-
-struct elmBarang {
-    Barang info;
-    adrBarang next;
-};
-
-struct listBarang {
-    adrBarang first;
+    Barang* next;
 };
 
 struct Rak {
-    int nomorRak;
+    string namaRak;
     int kapasitas;
+    Barang* firstBarang;
+    Rak* next;
 };
 
-typedef struct elmRak *adrRak;
+typedef Barang* adrBarang;
+typedef Rak* adrRak;
 
-struct elmRak {
-    Rak info;
-    adrRak next;
-    Barang listBarang;
-};
+adrBarang createBarang(string nama, string kategori, int stok);
+void addBarang(adrBarang &p, adrRak &q);
+void deleteBarang(adrRak &q, string namaBarang);
+adrBarang findBarang(adrRak q, string namaBarang);
+void printSemuaBarang(adrRak firstRak);
+void printBarangByKategori(adrRak firstRak, string kategori);
+int totalStokKeseluruhan(adrRak firstRak);
+int totalStokSatuBarang(adrRak firstRak, string namaBarang);
+int totalStokSatuKategori(adrRak firstRak, string kategori);
 
-struct listRak {
-    adrRak first;
-};
-
-#endif // STOK_H_INCLUDED
+#endif
