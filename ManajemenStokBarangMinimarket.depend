@@ -1,0 +1,13 @@
+# depslib dependency file v1.0
+1798621427 source:c:\users\zendy\documents\kuliah\strukdat\praktikum\manajemeninventaris\tugas-besar-manajemen-stok-barang-minimarket\main.cpp
+	"Stok.h"
+	<sstream>
+	<cstdlib>
+
+1798621427 c:\users\zendy\documents\kuliah\strukdat\praktikum\manajemeninventaris\tugas-besar-manajemen-stok-barang-minimarket\stok.h
+	<iostream>
+	<string>
+
+1798629907 source:c:\users\zendy\documents\kuliah\strukdat\praktikum\manajemeninventaris\tugas-besar-manajemen-stok-barang-minimarket\mll.cpp
+	"Stok.h"
+

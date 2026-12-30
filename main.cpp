@@ -35,7 +35,7 @@ int main()
     cout << "3.Manage barang" << endl;
     cout << "0.Keluar" << endl;
     cout << endl;
-    pilihan = bacaAngka("Masukan pilihan : ", 0);
+    pilihan = bacaAngka("Masukan pilihan : ", 1);
     cout << endl;
 
     if(pilihan == 1)
