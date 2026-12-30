@@ -1,5 +1,111 @@
 #include "Stok.h"
 
+// hambapenat 😭
+
+adrRak createRak(string namaRak, int kapasitas) {
+    adrRak p = new Rak;
+    p->namaRak = namaRak;
+    p->kapasitas = kapasitas;
+    p->firstBarang = NULL;
+    p->next = NULL;
+    return p;
+}
+
+void addRak(adrRak &firstRak, adrRak p) {
+    if (firstRak == NULL) {
+        firstRak = p;
+    } else {
+        adrRak curr = firstRak;
+        while (curr->next != NULL) {
+            curr = curr->next;
+        }
+        curr->next = p;
+    }
+}
+
+adrRak findRak(adrRak firstRak, string namaRak) {
+    adrRak r = firstRak;
+    while (r != NULL && r->namaRak != namaRak) {
+        r = r->next;
+    }
+    return r;
+}
+
+void deleteRak(adrRak &firstRak, string namaRak) {
+    adrRak curr = firstRak;
+    adrRak prev = NULL;
+    while (curr != NULL && curr->namaRak != namaRak) {
+        prev = curr;
+        curr = curr->next;
+    }
+    if (curr == NULL) {
+        cout << "Rak tidak ditemukan" << endl;
+        return;
+    }
+    if (prev == NULL) {
+        firstRak = curr->next;
+    } else {
+        prev->next = curr->next;
+    }
+    while (curr->firstBarang != NULL) {
+        adrBarang b = curr->firstBarang;
+        curr->firstBarang = b->next;
+        delete b;
+    }
+    delete curr;
+    cout << "Rak berhasil dihapus" << endl;
+}
+
+int hitungIsiRak(adrRak q) {
+    int total = 0;
+    adrBarang b = q->firstBarang;
+    while (b != NULL) {
+        total += b->stok;
+        b = b->next;
+    }
+    return total;
+}
+
+int sisaKapasitasRak(adrRak q) {
+    return q->kapasitas - hitungIsiRak(q);
+}
+
+void printKapasitasRak(adrRak q) {
+    cout << "Rak: " << q->namaRak << " | Kapasitas: " << q->kapasitas << " | Terisi: " << hitungIsiRak(q) << " | Sisa: " << sisaKapasitasRak(q) << endl;
+}
+
+void printSemuaRak(adrRak firstRak) {
+    if (firstRak == NULL) {
+        cout << "Belum ada rak" << endl;
+        return;
+    }
+    adrRak r = firstRak;
+    while (r != NULL) {
+        printKapasitasRak(r);
+        r = r->next;
+    }
+}
+
+void beliBarang(adrRak firstRak, string namaBarang, int jumlah) {
+    int tersedia = totalStokSatuBarang(firstRak, namaBarang);
+    if (jumlah <= 0 || jumlah > tersedia) {
+        cout << "Pembelian gagal, stok tersedia: " << tersedia << endl;
+        return;
+    }
+    adrRak r = firstRak;
+    while (r != NULL && jumlah > 0) {
+        adrBarang b = findBarang(r, namaBarang);
+        if (b != NULL && b->stok > 0) {
+            int ambil = b->stok < jumlah ? b->stok : jumlah;
+            b->stok -= ambil;
+            jumlah -= ambil;
+            cout << "Diambil " << ambil << " dari rak " << r->namaRak << endl;
+        }
+        r = r->next;
+    }
+    cout << "Pembelian berhasil, sisa stok " << namaBarang << ": " << totalStokSatuBarang(firstRak, namaBarang) << endl;
+}
+
 adrBarang createBarang(string nama, string kategori, int stok) {
     adrBarang p = new Barang;
     p->nama = nama;
@@ -13,6 +119,25 @@ void addBarang(adrBarang &p, adrRak &q) {
     if (q == NULL || p == NULL) {
         return;
     }
+    if (p->stok > sisaKapasitasRak(q)) {
+        cout << "Gagal, sisa kapasitas rak hanya " << sisaKapasitasRak(q) << endl;
+        delete p;
+        p = NULL;
+        return;
+    }
+    // Nama yang sama di rak yang sama: stoknya digabung
+    adrBarang lama = findBarang(q, p->nama);
+    if (lama != NULL) {
+        if (lama->kategori != p->kategori) {
+            cout << "Gagal, barang ini sudah terdaftar dengan kategori " << lama->kategori << endl;
+        } else {
+            lama->stok += p->stok;
+            cout << "Stok barang berhasil ditambah" << endl;
+        }
+        delete p;
+        p = NULL;
+        return;
+    }
     if (q->firstBarang == NULL) {
         q->firstBarang = p;
     } else {
@@ -22,6 +147,7 @@ void addBarang(adrBarang &p, adrRak &q) {
         }
         curr->next = p;
     }
+    cout << "Barang berhasil ditambahkan" << endl;
 }
 
 void deleteBarang(adrRak &q, string namaBarang) {
@@ -65,6 +191,10 @@ adrBarang findBarang(adrRak q, string namaBarang) {
 }
 
 void printSemuaBarang(adrRak firstRak) {
+    if (firstRak == NULL) {
+        cout << "Belum ada rak" << endl;
+        return;
+    }
     adrRak r = firstRak;
     while (r != NULL) {
         cout << "Rak: " << r->namaRak << endl;

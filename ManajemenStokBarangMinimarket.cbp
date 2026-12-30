@@ -32,6 +32,7 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="MLL.cpp" />
 		<Unit filename="Stok.h" />
 		<Unit filename="main.cpp" />
 		<Extensions />
